@@ -1,5 +1,6 @@
 package com.example.mydatasiswa.viewmodel
 
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -31,10 +32,13 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
             listSiswa = try {
                 StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
             } catch (e: IOException) {
+                Log.e("HomeViewModel", "Gagal memuat data (IO/Jaringan)", e)
                 StatusUiSiswa.Error
             } catch (e: HttpException) {
+                Log.e("HomeViewModel", "Gagal memuat data (HTTP ${e.code()})", e)
                 StatusUiSiswa.Error
             } catch (e: Exception) {
+                Log.e("HomeViewModel", "Gagal memuat data (Exception)", e)
                 StatusUiSiswa.Error
             }
         }
